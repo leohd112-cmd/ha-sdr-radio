@@ -2,7 +2,7 @@ name: "SDR Radio"
 version: "0.1.0"
 slug: "sdr_radio"
 description: "RTL-SDR-Empfänger mit Kanalspeicher, einstellbarem Squelch und MP3-Stream"
-url: "https://github.com/DEIN-NAME/ha-sdr-radio"
+url: "https://github.com/leohd112-cmd/ha-sdr-radio"
 arch:
   - aarch64
   - armv7
