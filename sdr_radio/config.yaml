@@ -1,0 +1,29 @@
+name: "SDR Radio"
+version: "0.1.0"
+slug: "sdr_radio"
+description: "RTL-SDR-Empfänger mit Kanalspeicher, einstellbarem Squelch und MP3-Stream"
+url: "https://github.com/DEIN-NAME/ha-sdr-radio"
+arch:
+  - aarch64
+  - armv7
+  - amd64
+init: false
+startup: application
+boot: auto
+usb: true
+options:
+  ppm: 0
+  device_index: 0
+  direct_sampling: 0
+  autostart: false
+  scan_dwell: 1.5
+  scan_hold: 4.0
+  log_level: "info"
+schema:
+  ppm: "int(-300,300)"
+  device_index: "int(0,7)"
+  direct_sampling: "int(0,2)"
+  autostart: bool
+  scan_dwell: "float(0.5,10)"
+  scan_hold: "float(1,30)"
+  log_level: "list(debug|info|warning|error)"

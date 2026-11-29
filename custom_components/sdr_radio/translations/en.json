@@ -1,0 +1,126 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "SDR Radio",
+        "description": "Address of the SDR Radio add-on. The hostname is shown on the add-on's info page.",
+        "data": {
+          "host": "Add-on hostname",
+          "port": "Port"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot reach the add-on. Is it running and is the hostname correct?"
+    },
+    "abort": {
+      "single_instance_allowed": "SDR Radio is already configured."
+    }
+  },
+  "services": {
+    "tune": {
+      "name": "Tune",
+      "description": "Set a channel or frequency",
+      "fields": {
+        "channel": {
+          "name": "Channel",
+          "description": "Name of the saved channel"
+        },
+        "frequency": {
+          "name": "Frequency",
+          "description": "in MHz, e.g. 118.700"
+        },
+        "mode": {
+          "name": "Modulation",
+          "description": "nfm, wfm, am, usb, lsb"
+        },
+        "squelch": {
+          "name": "Squelch",
+          "description": "0 = off"
+        },
+        "gain": {
+          "name": "Gain",
+          "description": "0 = automatic"
+        }
+      }
+    },
+    "power": {
+      "name": "Switch receiver",
+      "description": "Turn the receiver on or off",
+      "fields": {
+        "enabled": {
+          "name": "Enable",
+          "description": ""
+        }
+      }
+    },
+    "scan": {
+      "name": "Switch scanner",
+      "description": "Turn the scanner on or off",
+      "fields": {
+        "enabled": {
+          "name": "Enable",
+          "description": ""
+        }
+      }
+    },
+    "save_channel": {
+      "name": "Save channel",
+      "description": "Create or update a channel",
+      "fields": {
+        "channel_id": {
+          "name": "Channel ID",
+          "description": "empty = create a new channel"
+        },
+        "name": {
+          "name": "Name",
+          "description": ""
+        },
+        "frequency": {
+          "name": "Frequency",
+          "description": "in MHz, e.g. 118.700"
+        },
+        "mode": {
+          "name": "Modulation",
+          "description": "nfm, wfm, am, usb, lsb"
+        },
+        "squelch": {
+          "name": "Squelch",
+          "description": "0 = off"
+        },
+        "gain": {
+          "name": "Gain",
+          "description": "0 = automatic"
+        },
+        "scan": {
+          "name": "Include in scanner",
+          "description": ""
+        }
+      }
+    },
+    "delete_channel": {
+      "name": "Delete channel",
+      "description": "Delete a saved channel",
+      "fields": {
+        "channel": {
+          "name": "Channel",
+          "description": "Name of the saved channel"
+        }
+      }
+    },
+    "set_levels": {
+      "name": "Squelch / gain",
+      "description": "Change squelch and gain live",
+      "fields": {
+        "squelch": {
+          "name": "Squelch",
+          "description": "0 = off"
+        },
+        "gain": {
+          "name": "Gain",
+          "description": "0 = automatic"
+        }
+      }
+    }
+  }
+}

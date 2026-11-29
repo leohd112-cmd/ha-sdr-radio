@@ -1,0 +1,89 @@
+tune:
+  fields:
+    channel:
+      selector:
+        text:
+    frequency:
+      selector:
+        text:
+    mode:
+      selector:
+        select:
+          options: [nfm, wfm, am, usb, lsb]
+    squelch:
+      selector:
+        number:
+          min: 0
+          max: 500
+          mode: box
+    gain:
+      selector:
+        number:
+          min: 0
+          max: 50
+          step: 0.5
+          mode: box
+set_levels:
+  fields:
+    squelch:
+      selector:
+        number:
+          min: 0
+          max: 500
+          mode: box
+    gain:
+      selector:
+        number:
+          min: 0
+          max: 50
+          step: 0.5
+          mode: box
+power:
+  fields:
+    enabled:
+      required: true
+      selector:
+        boolean:
+scan:
+  fields:
+    enabled:
+      required: true
+      selector:
+        boolean:
+save_channel:
+  fields:
+    channel_id:
+      selector:
+        text:
+    name:
+      selector:
+        text:
+    frequency:
+      selector:
+        text:
+    mode:
+      selector:
+        select:
+          options: [nfm, wfm, am, usb, lsb]
+    squelch:
+      selector:
+        number:
+          min: 0
+          max: 500
+          mode: box
+    gain:
+      selector:
+        number:
+          min: 0
+          max: 50
+          step: 0.5
+          mode: box
+    scan:
+      selector:
+        boolean:
+delete_channel:
+  fields:
+    channel:
+      required: true
+      selector:
+        text:
