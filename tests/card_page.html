@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --primary-color:#03a9f4; --primary-text-color:#212121; --secondary-text-color:#727272;
+    --divider-color:#e0e0e0; --card-background-color:#fff; --secondary-background-color:#e5e5e5;
+    --text-primary-color:#fff; --error-color:#db4437; }
+  body { margin:0; padding:12px; background:#fafafa; font-family: Roboto, Arial, sans-serif; }
+  ha-card { display:block; background:var(--card-background-color); border-radius:12px; box-shadow:0 2px 6px rgba(0,0,0,.15); }
+</style></head>
+<body>
+<sdr-radio-card id="card"></sdr-radio-card>
+<script src="/card.js"></script>
+<script>
+  const card = document.getElementById('card');
+  card.setConfig({});
+  async function api(method, path, body) {
+    const r = await fetch('/addon' + path, { method, headers: {'Content-Type': 'application/json'}, body: body ? JSON.stringify(body) : undefined });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status));
+    return j;
+  }
+  window.serviceCalls = [];
+  async function poll() {
+    const s = await api('GET', '/api/state');
+    const cur = s.channels.find(c => c.id === s.status.channel_id);
+    window.__hass = {
+      states: { 'select.sdr_radio_kanal': { state: cur ? cur.name : 'unknown', attributes: { channels: s.channels, ...s.status } } },
+      callService, callWS: async () => ({ path: '/api/sdr_radio/stream?authSig=test' }),
+    };
+    card.hass = window.__hass;
+  }
+  async function callService(domain, service, d) {
+    window.serviceCalls.push([service, d]);
+    if (domain !== 'sdr_radio') throw new Error('falsche Domain');
+    if (service === 'tune') {
+      if (d.channel) await api('POST', '/api/tune', { channel_id: d.channel });
+      else await api('POST', '/api/tune', d);
+    } else if (service === 'set_levels') await api('POST', '/api/settings', d);
+    else if (service === 'power') await api('POST', '/api/power', { on: d.enabled });
+    else if (service === 'scan') await api('POST', '/api/scan', { on: d.enabled });
+    else if (service === 'save_channel') {
+      const { channel_id, ...rest } = d;
+      if (channel_id) await api('PUT', '/api/channels/' + channel_id, rest); else await api('POST', '/api/channels', rest);
+    } else if (service === 'delete_channel') await api('DELETE', '/api/channels/' + d.channel);
+    await poll();
+  }
+  poll(); setInterval(() => poll().catch(() => {}), 1000);
+</script></body></html>
